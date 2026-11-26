@@ -29,7 +29,9 @@ bool IDatabase::openDatabase()
     // 数据库定位：优先程序目录/data，其次上级目录（兼容 release 与构建目录两种运行位置）
     const QString appDir = QCoreApplication::applicationDirPath();
     QString dir = appDir + "/data";
-    const QStringList candidates = {appDir + "/data", appDir + "/../data", appDir + "/../../data"};
+    // 优先使用「项目根目录/data」这一份（与 Navicat 中查看的是同一文件），
+    // 部署到别处、上级没有 data 目录时再退回程序目录/data
+    const QStringList candidates = {appDir + "/../data", appDir + "/../../data", appDir + "/data"};
     for (const QString &cand : candidates) {
         if (QFile::exists(cand + "/lab4a.db")) {
             dir = cand;
