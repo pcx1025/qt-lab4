@@ -28,6 +28,10 @@ MasterView::MasterView(QWidget *parent)
     labelDeveloper->setStyleSheet("color:#1565c0; font-weight:bold; padding-right:8px;");
     ui->toolBar->addWidget(labelDeveloper);
 
+    // 工具栏“返回”按钮：QAction 的 triggered 信号需显式连接
+    // （槽名 on_btBack_clicked 不符合 on_<对象名>_<信号> 的自动连接规则，必须手动 connect）
+    connect(ui->actionBack, &QAction::triggered, this, &MasterView::on_btBack_clicked);
+
     // Alt+Left 返回上一页
     new QShortcut(QKeySequence("Alt+Left"), this, SLOT(on_btBack_clicked()));
 
